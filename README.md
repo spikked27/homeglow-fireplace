@@ -46,8 +46,10 @@ With an existing Google Home link in Home Assistant, HomeGlow can share one Fire
 
 1. In HACS, add `https://github.com/spikked27/homeglow-fireplace` as a custom repository of type **Integration**. Download **HomeGlow Fireplace** and restart Home Assistant if HACS requests it. For manual installation, copy `custom_components/homeglow` into the HA configuration's `custom_components` directory.
 2. In **Settings → Devices & services → Add integration**, choose **HomeGlow Fireplace**. Select the ESPHome device running the HomeGlow firmware and name the new device **Fireplace**. Its ten source entities must be enabled during setup.
-3. In your Google exposure settings, select the **new HomeGlow Fireplace power entity**. Its entity ID normally starts with `switch.fireplace`. In a manual Google setup managed by Home Share, use the same exposure picker you use for your other devices. If individual ESPHome controls were previously shared, unshare those to remove duplicate tiles.
-4. Sync devices with Google. Try “turn on Fireplace” or “set Fireplace heat level to Low.” Google selects which controls its app displays. The HomeGlow dashboard card continues to provide direct access to all controls.
+3. Share only the **HomeGlow Fireplace** entity (usually `switch.fireplace`) using either method below. If you previously shared its individual ESPHome controls, unshare those to remove duplicate tiles.
+   - **Home Share** gives you a sidebar panel for your existing manual Google Assistant connection. Open **Home Share**, search for `switch.fireplace`, turn on sharing, then select **Review changes → Apply & sync**. [Get Home Share and see setup requirements](https://github.com/spikked27/home-share-ha#requirements)
+   - In your usual Google exposure settings, select the same Fireplace entity, save, and sync devices with Google.
+4. In Google Home, try “turn on Fireplace” or “set Fireplace heat level to Low.” Google selects which controls its app displays. The HomeGlow dashboard card continues to provide direct access to all controls.
 
 HomeGlow uses the installed HA Google bridge for account linking, exposure, fulfillment, and state reporting. Its adapter registers extra traits for the HomeGlow aggregate switch while an integration entry is loaded. This uses an internal interface tested with **Core 2026.12.0**. Re-test after Core updates. Remove the HomeGlow entry and sync Google to remove the aggregate. The ESPHome source controls remain available.
 

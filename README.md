@@ -23,6 +23,8 @@ Control a compatible electric fireplace from Home Assistant. The ESPHome firmwar
 > [!WARNING]
 > **Swapping in an ESP8266? Keep hot air away from the large electrolytic capacitor beside the WBR3.** It can burst and blow nearby components off the board. Ask me how I know. [Carrier photo and ESP8266 swap guidance](docs/hardware.md#using-an-esp8266)
 
+For a solder-in ESP8266 swap on the **DK-WIFI02-C V1** carrier, move the resistor under that capacitor **from R2 to R1**. This changes the ESP8266 enable pin (EN) from a pull-down to a 3.3 V pull-up so the module can boot.
+
 | Hardware | Configuration | Appliance UART |
 | --- | --- | --- |
 | Original Tuya WBR3 on the DK-WIFI02-C carrier | [WBR3 firmware](firmware/homeglow-fireplace.yaml) | TX PA14, RX PA13 |

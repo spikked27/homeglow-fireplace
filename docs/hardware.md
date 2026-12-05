@@ -20,6 +20,9 @@ The normal appliance UART is PA14/TX0 and PA13/RX0. The firmware on that interfa
 
 ## Using an ESP8266
 
+> [!WARNING]
+> In the component-side photo above, the large cylindrical capacitor sits immediately to the left of the WBR3 shield. A hot-air rework station aimed at the module can heat that capacitor enough to make it burst and blow nearby surface-mount components off the carrier. Keep it out of the hot-air stream. If you cannot isolate it from the heat, use the external wired ESP8266 option below and leave the module soldered in place.
+
 The 4 MiB ESP8266 firmware uses UART0 at 9600 8N1 on GPIO1 (TX) and GPIO3 (RX). ESPHome's serial logger is disabled. On a standard ESP-12E/F seen from the component side with the antenna at the top, the uppermost right pad is TX and the next pad down is RX. These correspond to the WBR3's appliance UART pads. The lower left side pad is 3.3 V and the lower right side pad is GND on both modules.
 
 For a solder-in replacement, verify the module's orientation and pinout and check the reset-time logic levels on the assembled circuit. Normal ESP8266 flash boot requires EN and RST high, GPIO0 and GPIO2 high, and GPIO15 low. A matching pad layout alone does not establish those levels. The carrier's 5 V input feeds its regulator. Bare ESP modules use the regulated 3.3 V rail. The ESP8266 boot ROM also briefly transmits on GPIO1 at startup. The reference ESP8266 carrier reconnected to Home Assistant after a bench power cycle and subsequently received live controller reports when installed in the EF05-36B. [Installed datapoint observations](protocol.md) · [ESP8266 boot-mode selection](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html) · [Ai-Thinker module specifications](https://docs.ai-thinker.com/en/esp8266/)

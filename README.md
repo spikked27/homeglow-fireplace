@@ -18,6 +18,11 @@ Control a compatible electric fireplace from Home Assistant. The ESPHome firmwar
 
 ## Choose a setup
 
+**We recommend backing up and flashing the original WBR3** if you can reach its programming pads with the module installed. The DK-WIFI02-C carrier covers two of those pads. Check access on your board before starting. The WBR3 firmware builds successfully. So far, the ESP8266 is the version tested in a working fireplace. [WBR3 backup and pad locations](docs/hardware.md#back-up-the-wbr3)
+
+> [!WARNING]
+> **Swapping in an ESP8266? Keep hot air away from the large electrolytic capacitor beside the WBR3.** It can burst and blow nearby components off the board. Ask me how I know. [Carrier photo and ESP8266 swap guidance](docs/hardware.md#using-an-esp8266)
+
 | Hardware | Configuration | Appliance UART |
 | --- | --- | --- |
 | Original Tuya WBR3 on the DK-WIFI02-C carrier | [WBR3 firmware](firmware/homeglow-fireplace.yaml) | TX PA14, RX PA13 |

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="112" viewBox="0 0 410 112" role="img" aria-labelledby="title">
+  <title id="title">HomeGlow Fireplace</title>
+  <g transform="translate(3 8)"><rect width="96" height="96" rx="21" fill="#202b30"/>
+  <path d="M16 25h64M20 25v43m56-43v43M14 74h68" fill="none" stroke="#e6d4b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M31 56c0-9 9-14 11-25 4 3 7 7 7 12 4-3 7-9 7-13 8 8 13 18 10 27-2 8-9 13-18 13-10 0-17-5-17-14Z" fill="#f38253"/>
+  <path d="M42 59c0-4 4-8 6-13 3 4 3 7 4 9l4-4c4 7 1 15-6 16-5 1-8-3-8-8Z" fill="#ffd789"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="116" y="65" font-size="52" font-weight="700" fill="#243034">HomeGlow</text>
+    <text x="119" y="91" font-size="16" font-weight="600" letter-spacing="5" fill="#8c452a">FIREPLACE</text>
+  </g>
+</svg>

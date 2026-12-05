@@ -1,0 +1,19 @@
+{
+  "title": "HomeGlow Fireplace",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your fireplace",
+        "description": "Choose the ESPHome fireplace to share as one device.",
+        "data": {
+          "device": "ESPHome device",
+          "name": "Fireplace name"
+        }
+      }
+    },
+    "abort": {
+      "no_devices": "No ESPHome device with the HomeGlow fireplace controls was found. Add the ESPHome device first.",
+      "already_configured": "This fireplace is already configured."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+substitutions:
+  fireplace_tx: GPIO1
+  fireplace_rx: GPIO3
+
+esphome:
+  name: homeglow-esp8266
+  friendly_name: HomeGlow Fireplace
+  project:
+    name: matt.homeglow_fireplace
+    version: "0.1.0"
+
+esp8266:
+  board: d1_mini
+
+packages:
+  controls: !include fireplace-controls.yaml
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret homeglow_api_key
+
+ota:
+  - platform: esphome
+    password: !secret homeglow_ota_password

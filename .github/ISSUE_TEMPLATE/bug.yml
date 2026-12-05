@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a firmware or card issue
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Model, board, ESPHome and Home Assistant versions
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, expected result and observed behavior
+      description: Include a redacted trace when it helps. Do not attach firmware dumps.
+    validations:
+      required: true

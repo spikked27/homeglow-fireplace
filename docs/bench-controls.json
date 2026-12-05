@@ -1,0 +1,454 @@
+{
+  "source": "Detached factory WBR3, network request correlated with checksum-valid UART output",
+  "uart": "9600 8N1",
+  "samples": [
+    {
+      "dp": 1,
+      "setting": "Off",
+      "stock_request": false,
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 01 01 00 01 00 0d"
+    },
+    {
+      "dp": 1,
+      "setting": "On",
+      "stock_request": true,
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 01 01 00 01 01 0e"
+    },
+    {
+      "dp": 4,
+      "setting": "Off",
+      "stock_request": "00",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 04 04 00 01 00 13"
+    },
+    {
+      "dp": 4,
+      "setting": "Low",
+      "stock_request": "LL",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 04 04 00 01 01 14"
+    },
+    {
+      "dp": 4,
+      "setting": "High",
+      "stock_request": "HH",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 04 04 00 01 02 15"
+    },
+    {
+      "dp": 5,
+      "setting": "F1",
+      "stock_request": "F1",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 00 14"
+    },
+    {
+      "dp": 5,
+      "setting": "F2",
+      "stock_request": "F2",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 01 15"
+    },
+    {
+      "dp": 5,
+      "setting": "F3",
+      "stock_request": "F3",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 02 16"
+    },
+    {
+      "dp": 5,
+      "setting": "F4",
+      "stock_request": "F4",
+      "raw_value": "03",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 03 17"
+    },
+    {
+      "dp": 5,
+      "setting": "F5",
+      "stock_request": "F5",
+      "raw_value": "04",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 04 18"
+    },
+    {
+      "dp": 5,
+      "setting": "F6",
+      "stock_request": "F6",
+      "raw_value": "05",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 05 19"
+    },
+    {
+      "dp": 5,
+      "setting": "F7",
+      "stock_request": "F7",
+      "raw_value": "06",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 06 1a"
+    },
+    {
+      "dp": 5,
+      "setting": "F8",
+      "stock_request": "F8",
+      "raw_value": "07",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 07 1b"
+    },
+    {
+      "dp": 5,
+      "setting": "F9",
+      "stock_request": "F9",
+      "raw_value": "08",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 08 1c"
+    },
+    {
+      "dp": 5,
+      "setting": "F10",
+      "stock_request": "F10",
+      "raw_value": "09",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 09 1d"
+    },
+    {
+      "dp": 5,
+      "setting": "F11",
+      "stock_request": "F11",
+      "raw_value": "0a",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0a 1e"
+    },
+    {
+      "dp": 5,
+      "setting": "F12",
+      "stock_request": "F12",
+      "raw_value": "0b",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0b 1f"
+    },
+    {
+      "dp": 5,
+      "setting": "F13",
+      "stock_request": "F13",
+      "raw_value": "0c",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0c 20"
+    },
+    {
+      "dp": 5,
+      "setting": "F14",
+      "stock_request": "F14",
+      "raw_value": "0d",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0d 21"
+    },
+    {
+      "dp": 5,
+      "setting": "F15",
+      "stock_request": "F15",
+      "raw_value": "0e",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0e 22"
+    },
+    {
+      "dp": 5,
+      "setting": "F16",
+      "stock_request": "F16",
+      "raw_value": "0f",
+      "uart_frame": "55 aa 00 06 00 05 05 04 00 01 0f 23"
+    },
+    {
+      "dp": 14,
+      "setting": "62 F",
+      "stock_request": 62,
+      "raw_value": "0000003e",
+      "uart_frame": "55 aa 00 06 00 08 0e 02 00 04 00 00 00 3e 5f"
+    },
+    {
+      "dp": 14,
+      "setting": "63 F",
+      "stock_request": 63,
+      "raw_value": "0000003f",
+      "uart_frame": "55 aa 00 06 00 08 0e 02 00 04 00 00 00 3f 60"
+    },
+    {
+      "dp": 14,
+      "setting": "68 F",
+      "stock_request": 68,
+      "raw_value": "00000044",
+      "uart_frame": "55 aa 00 06 00 08 0e 02 00 04 00 00 00 44 65"
+    },
+    {
+      "dp": 14,
+      "setting": "82 F",
+      "stock_request": 82,
+      "raw_value": "00000052",
+      "uart_frame": "55 aa 00 06 00 08 0e 02 00 04 00 00 00 52 73"
+    },
+    {
+      "dp": 19,
+      "setting": "Cancel",
+      "stock_request": "cancel",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 00 22"
+    },
+    {
+      "dp": 19,
+      "setting": "1 h",
+      "stock_request": "1h",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 01 23"
+    },
+    {
+      "dp": 19,
+      "setting": "2 h",
+      "stock_request": "2h",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 02 24"
+    },
+    {
+      "dp": 19,
+      "setting": "3 h",
+      "stock_request": "3h",
+      "raw_value": "03",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 03 25"
+    },
+    {
+      "dp": 19,
+      "setting": "4 h",
+      "stock_request": "4h",
+      "raw_value": "04",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 04 26"
+    },
+    {
+      "dp": 19,
+      "setting": "5 h",
+      "stock_request": "5h",
+      "raw_value": "05",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 05 27"
+    },
+    {
+      "dp": 19,
+      "setting": "6 h",
+      "stock_request": "6h",
+      "raw_value": "06",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 06 28"
+    },
+    {
+      "dp": 19,
+      "setting": "7 h",
+      "stock_request": "7h",
+      "raw_value": "07",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 07 29"
+    },
+    {
+      "dp": 19,
+      "setting": "8 h",
+      "stock_request": "8h",
+      "raw_value": "08",
+      "uart_frame": "55 aa 00 06 00 05 13 04 00 01 08 2a"
+    },
+    {
+      "dp": 101,
+      "setting": "L1",
+      "stock_request": "L1",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 65 04 00 01 00 74"
+    },
+    {
+      "dp": 101,
+      "setting": "L2",
+      "stock_request": "L2",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 65 04 00 01 01 75"
+    },
+    {
+      "dp": 101,
+      "setting": "L3",
+      "stock_request": "L3",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 65 04 00 01 02 76"
+    },
+    {
+      "dp": 101,
+      "setting": "L4",
+      "stock_request": "L4",
+      "raw_value": "03",
+      "uart_frame": "55 aa 00 06 00 05 65 04 00 01 03 77"
+    },
+    {
+      "dp": 101,
+      "setting": "L5",
+      "stock_request": "L5",
+      "raw_value": "04",
+      "uart_frame": "55 aa 00 06 00 05 65 04 00 01 04 78"
+    },
+    {
+      "dp": 102,
+      "setting": "C1",
+      "stock_request": "C1",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 00 75"
+    },
+    {
+      "dp": 102,
+      "setting": "C2",
+      "stock_request": "C2",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 01 76"
+    },
+    {
+      "dp": 102,
+      "setting": "C3",
+      "stock_request": "C3",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 02 77"
+    },
+    {
+      "dp": 102,
+      "setting": "C4",
+      "stock_request": "C4",
+      "raw_value": "03",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 03 78"
+    },
+    {
+      "dp": 102,
+      "setting": "C5",
+      "stock_request": "C5",
+      "raw_value": "04",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 04 79"
+    },
+    {
+      "dp": 102,
+      "setting": "C6",
+      "stock_request": "C6",
+      "raw_value": "05",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 05 7a"
+    },
+    {
+      "dp": 102,
+      "setting": "C7",
+      "stock_request": "C7",
+      "raw_value": "06",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 06 7b"
+    },
+    {
+      "dp": 102,
+      "setting": "C8",
+      "stock_request": "C8",
+      "raw_value": "07",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 07 7c"
+    },
+    {
+      "dp": 102,
+      "setting": "C9",
+      "stock_request": "C9",
+      "raw_value": "08",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 08 7d"
+    },
+    {
+      "dp": 102,
+      "setting": "C10",
+      "stock_request": "C10",
+      "raw_value": "09",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 09 7e"
+    },
+    {
+      "dp": 102,
+      "setting": "C11",
+      "stock_request": "C11",
+      "raw_value": "0a",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0a 7f"
+    },
+    {
+      "dp": 102,
+      "setting": "C12",
+      "stock_request": "C12",
+      "raw_value": "0b",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0b 80"
+    },
+    {
+      "dp": 102,
+      "setting": "C13",
+      "stock_request": "C13",
+      "raw_value": "0c",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0c 81"
+    },
+    {
+      "dp": 102,
+      "setting": "C14",
+      "stock_request": "C14",
+      "raw_value": "0d",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0d 82"
+    },
+    {
+      "dp": 102,
+      "setting": "C15",
+      "stock_request": "C15",
+      "raw_value": "0e",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0e 83"
+    },
+    {
+      "dp": 102,
+      "setting": "C16",
+      "stock_request": "C16",
+      "raw_value": "0f",
+      "uart_frame": "55 aa 00 06 00 05 66 04 00 01 0f 84"
+    },
+    {
+      "dp": 103,
+      "setting": "LC0",
+      "stock_request": "LC0",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 00 76"
+    },
+    {
+      "dp": 103,
+      "setting": "LC1",
+      "stock_request": "LC1",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 01 77"
+    },
+    {
+      "dp": 103,
+      "setting": "LC2",
+      "stock_request": "LC2",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 02 78"
+    },
+    {
+      "dp": 103,
+      "setting": "LC3",
+      "stock_request": "LC3",
+      "raw_value": "03",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 03 79"
+    },
+    {
+      "dp": 103,
+      "setting": "LC4",
+      "stock_request": "LC4",
+      "raw_value": "04",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 04 7a"
+    },
+    {
+      "dp": 103,
+      "setting": "LC5",
+      "stock_request": "LC5",
+      "raw_value": "05",
+      "uart_frame": "55 aa 00 06 00 05 67 04 00 01 05 7b"
+    },
+    {
+      "dp": 104,
+      "setting": "Work",
+      "stock_request": "work",
+      "raw_value": "00",
+      "uart_frame": "55 aa 00 06 00 05 68 04 00 01 00 77"
+    },
+    {
+      "dp": 104,
+      "setting": "Sleep",
+      "stock_request": "sleep",
+      "raw_value": "01",
+      "uart_frame": "55 aa 00 06 00 05 68 04 00 01 01 78"
+    },
+    {
+      "dp": 104,
+      "setting": "Recreation",
+      "stock_request": "recreation",
+      "raw_value": "02",
+      "uart_frame": "55 aa 00 06 00 05 68 04 00 01 02 79"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+substitutions:
+  fireplace_tx: PA14
+  fireplace_rx: PA13
+
+esphome:
+  name: homeglow-fireplace
+  friendly_name: HomeGlow Fireplace
+  project:
+    name: matt.homeglow_fireplace
+    version: "0.1.0"
+
+rtl87xx:
+  board: wbr3
+
+packages:
+  controls: !include fireplace-controls.yaml
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret homeglow_api_key
+
+ota:
+  - platform: esphome
+    password: !secret homeglow_ota_password

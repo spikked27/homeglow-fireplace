@@ -1,0 +1,21 @@
+name: Fireplace compatibility
+description: Share a bench capture or installed-appliance result
+title: "[Compatibility] "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Brand and insert model
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Carrier marking and Wi-Fi module
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observed controls and test conditions
+      description: Identify bench versus physical testing. Remove credentials and unique device identifiers.
+    validations:
+      required: true

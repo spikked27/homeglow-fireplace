@@ -1,0 +1,153 @@
+logger:
+  baud_rate: 0
+
+uart:
+  id: fireplace_bus
+  tx_pin: ${fireplace_tx}
+  rx_pin: ${fireplace_rx}
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+tuya:
+  uart_id: fireplace_bus
+
+switch:
+  - platform: tuya
+    name: "Power"
+    icon: mdi:fireplace
+    switch_datapoint: 1
+
+select:
+  - platform: tuya
+    name: "Heat level"
+    icon: mdi:radiator
+    enum_datapoint: 4
+    optimistic: false
+    options:
+      0: "Off"
+      1: "Low"
+      2: "High"
+
+  - platform: tuya
+    name: "Flame color"
+    icon: mdi:fire
+    enum_datapoint: 5
+    optimistic: false
+    options:
+      0: "F1"
+      1: "F2"
+      2: "F3"
+      3: "F4"
+      4: "F5"
+      5: "F6"
+      6: "F7"
+      7: "F8"
+      8: "F9"
+      9: "F10"
+      10: "F11"
+      11: "F12"
+      12: "F13"
+      13: "F14"
+      14: "F15"
+      15: "F16"
+
+  - platform: tuya
+    name: "Flame brightness"
+    icon: mdi:brightness-6
+    enum_datapoint: 101
+    optimistic: false
+    options:
+      0: "L1"
+      1: "L2"
+      2: "L3"
+      3: "L4"
+      4: "L5"
+
+  - platform: tuya
+    name: "Strip color"
+    icon: mdi:palette
+    enum_datapoint: 102
+    optimistic: false
+    options:
+      0: "C1"
+      1: "C2"
+      2: "C3"
+      3: "C4"
+      4: "C5"
+      5: "C6"
+      6: "C7"
+      7: "C8"
+      8: "C9"
+      9: "C10"
+      10: "C11"
+      11: "C12"
+      12: "C13"
+      13: "C14"
+      14: "C15"
+      15: "C16"
+
+  - platform: tuya
+    name: "Strip mode"
+    icon: mdi:led-strip-variant
+    enum_datapoint: 103
+    optimistic: false
+    options:
+      0: "LC0"
+      1: "LC1"
+      2: "LC2"
+      3: "LC3"
+      4: "LC4"
+      5: "LC5"
+
+  - platform: tuya
+    name: "Preset"
+    icon: mdi:tune
+    enum_datapoint: 104
+    optimistic: false
+    options:
+      0: "Work"
+      1: "Sleep"
+      2: "Recreation"
+
+  - platform: tuya
+    name: "Shutoff timer"
+    icon: mdi:timer-outline
+    enum_datapoint: 19
+    optimistic: false
+    options:
+      0: "Cancel"
+      1: "1 h"
+      2: "2 h"
+      3: "3 h"
+      4: "4 h"
+      5: "5 h"
+      6: "6 h"
+      7: "7 h"
+      8: "8 h"
+
+number:
+  - platform: tuya
+    name: "Target temperature"
+    number_datapoint: 14
+    min_value: 62
+    max_value: 82
+    step: 1
+    unit_of_measurement: "°F"
+    device_class: temperature
+
+sensor:
+  - platform: tuya
+    name: "Room temperature"
+    sensor_datapoint: 15
+    unit_of_measurement: "°F"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 0
+  - platform: tuya
+    name: "Datapoint 21"
+    sensor_datapoint: 21
+    entity_category: diagnostic
+    disabled_by_default: true
+    accuracy_decimals: 0

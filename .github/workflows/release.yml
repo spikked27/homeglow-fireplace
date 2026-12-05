@@ -1,0 +1,17 @@
+name: Package tagged release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle public source, card and artwork
+        run: git archive --format=zip --output=homeglow-fireplace-source.zip HEAD README.md LICENSE CHANGELOG.md CONTRIBUTING.md SECURITY.md brand docs firmware custom_components tools tests hacs.json homeglow-fireplace-card.js package.json package-lock.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes homeglow-fireplace-card.js homeglow-fireplace-source.zip

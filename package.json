@@ -1,0 +1,12 @@
+{
+  "name": "homeglow-fireplace-card",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/card.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

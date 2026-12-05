@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.esphome/
+secrets.yaml
+private-builds/
+stock-backups/
+*.bin
+*.uf2
+*.elf
+*.jsonl
+*.local.yaml

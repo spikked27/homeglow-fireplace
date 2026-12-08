@@ -55,6 +55,8 @@ HomeGlow uses the installed HA Google bridge for account linking, exposure, fulf
 
 ## Add the dashboard card
 
+Choose **Card size** in the visual editor, or set `size` in YAML. **Compact** shows power and a live summary on one row. Tap the chevron for all controls. **Medium** keeps temperature and heat controls visible, with lighting, presets, and the timer under **More controls**. **Full** shows all available controls and remains the default for existing cards.
+
 The HACS integration and the dashboard card serve different purposes. The integration shares a single fireplace with Google. For the dashboard card, install the JavaScript resource described below.
 
 Open **Edit dashboard → Add card → By card** and search for **HomeGlow Fireplace**. Use **Automatic** for one fireplace or choose a device in the visual editor. The card shows the controls exposed by that device and follows the options reported by Home Assistant. Unavailable controls are disabled. For example, a stock Tuya Local setup exposing only Power and Mode shows those two controls. The ESPHome configuration exposes the full set described below.

@@ -1,6 +1,7 @@
 /* HomeGlow Fireplace card · MIT */
 const TYPE = "homeglow-fireplace-card";
 const TAG = "homeglow-fireplace-editor";
+const sizes = [["compact","Compact"],["medium","Medium"],["full","Full"]];
 const known = [
   ["power", "switch", "Power"], ["heat", "select", "Heat level"],
   ["target", "number", "Target temperature"], ["ambient", "sensor", "Room temperature"],
@@ -92,24 +93,45 @@ details{border-top:1px solid var(--divider-color,#ddd)}summary{padding:13px 0;fo
 .lights,.extra{padding:0 0 9px}.lights .row,.extra .row{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:9px 11px;border:1px solid var(--divider-color,#ddd);border-radius:11px}
 .lights select,.extra select{max-width:100%;min-height:28px;padding:2px 0;border:0;border-radius:3px;background:var(--card-background-color,#fff);font-weight:600}
 .extra{padding:9px 0 0;border-top:1px solid var(--divider-color,#ddd)}.extra:empty{border:0;padding:0}
+.peek{color:var(--secondary-text-color,#5c6563);font-size:12px;margin-top:2px}.peek:empty{display:none}
+.disclose{cursor:pointer;color:inherit;background:transparent;border:0;min-height:44px}
+.expand{width:44px;border-radius:50%;padding:0}.expand ha-icon{--mdc-icon-size:21px}
+.more{width:100%;text-align:left;font-weight:600;border-top:1px solid var(--divider-color,#ddd)}
+ha-card[data-size=compact] header{gap:8px;padding:8px 10px}ha-card[data-size=compact] header svg{width:34px}
+ha-card[data-size=compact] .title{font-size:16px}ha-card[data-size=compact] .area{display:none}
+ha-card[data-size=compact] .power{min-height:44px}
 @media(max-width:340px){header{padding:14px 12px;gap:8px}.content{padding:0 12px}.title{font-size:16px}.stepper{gap:4px}}
 `;
 class HomeGlowCard extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({mode:"open"});
-    this.shadowRoot.innerHTML = `<style>${style}</style><ha-card><header>${glyph}<div class="heading"><div class="title"></div><div class="area"></div></div><button class="power" hidden></button></header><div class="content"><div class="group primary"></div><details open><summary>Flame &amp; lighting</summary><div class="group lights"></div></details><div class="group extra"></div></div><div class="report" aria-live="polite"></div></ha-card>`;
+    this.shadowRoot.innerHTML = `<style>${style}</style><ha-card><header>${glyph}<div class="heading"><div class="title"></div><div class="area"></div><div class="peek" hidden></div></div><button class="power" hidden></button><button class="disclose expand" aria-controls="controls" hidden></button></header><div class="content" id="controls"><div class="group primary"></div><button class="disclose more" aria-controls="secondary" hidden></button><div id="secondary"><details open><summary>Flame &amp; lighting</summary><div class="group lights"></div></details><div class="group extra"></div></div></div><div class="report" aria-live="polite"></div></ha-card>`;
     this.findNode = s => this.shadowRoot.querySelector(s);
     this.rows = new Map();
     this.powerButton = this.findNode(".power");
     this.powerButton.append(icon("power"),element("span"));
+    this.expandIcon=icon("chevron-down");
+    this.findNode(".expand").append(this.expandIcon);
+    for (const button of this.shadowRoot.querySelectorAll(".disclose")) {
+      button.onclick=()=>{this.expanded=!this.expanded;this.render();};
+    }
     this.powerButton.onclick = () => { const p=this.power; if (p && ["on","off"].includes(p.state.state)) this.call(p,p.state.state==="on"?"turn_off":"turn_on"); };
   }
   static getConfigElement() { return document.createElement(TAG); }
   static getStubConfig() { return {type:"custom:"+TYPE}; }
-  setConfig(config) { this.config={...config}; this.render(); }
+  setConfig(config) {
+    const size=config.size??"full";
+    if (!sizes.some(([value])=>value===size)) throw new Error("Choose compact, medium, or full for the HomeGlow card size.");
+    if (this.size!==size) this.expanded=false;
+    this.size=size; this.config={...config}; this.render();
+  }
   set hass(value) { this._hass=value; this.render(); }
-  getCardSize() { return Math.max(3,2+Math.ceil(this.rows.size*.9)); }
+  getCardSize() {
+    if (!this.expanded && this.size==="compact") return 1;
+    if (!this.expanded && this.size==="medium") return 4;
+    return Math.max(3,2+Math.ceil(this.rows.size*.9));
+  }
   getGridOptions() { return {columns:12,min_columns:6,rows:"auto"}; }
   async call(item,service,data={}) {
     const current=this._hass.states[item.id];
@@ -211,6 +233,27 @@ class HomeGlowCard extends HTMLElement {
     for(const [k,row] of this.rows)if(!keep.has(k)){row.el.remove();this.rows.delete(k);}
     for(const [name,nodes] of groups){const parent=this.findNode("."+name);nodes.forEach((node,i)=>{if(parent.children[i]!==node)parent.insertBefore(node,parent.children[i]||null);});}
     this.findNode("details").hidden=!groups.get("lights").length;
+    const compact=this.size==="compact", medium=this.size==="medium";
+    this.findNode("ha-card").dataset.size=this.size;
+    const peek=this.findNode(".peek");
+    peek.hidden=!compact;
+    if (compact) {
+      const ambient=items.find(i=>i.key==="ambient");
+      const heat=items.find(i=>i.key==="heat");
+      const readable=i=>i && !["unavailable","unknown"].includes(i.state.state);
+      setText(peek,[readable(ambient) && (ambient.state.state+(ambient.state.attributes.unit_of_measurement??"")+" room"),
+                    readable(heat) && ("Heat "+heat.state.state)].filter(Boolean).join(" · "));
+    }
+    const expand=this.findNode(".expand"), more=this.findNode(".more");
+    expand.hidden=!compact || !this.rows.size;
+    expand.setAttribute("aria-expanded",String(!!this.expanded));
+    expand.setAttribute("aria-label",this.expanded?"Hide fireplace controls":"Show fireplace controls");
+    this.expandIcon.icon=this.expanded?"mdi:chevron-up":"mdi:chevron-down";
+    this.findNode(".content").hidden=compact && !this.expanded;
+    more.hidden=!medium || !(groups.get("lights").length+groups.get("extra").length);
+    more.setAttribute("aria-expanded",String(!!this.expanded));
+    setText(more,this.expanded?"Fewer controls":"More controls");
+    this.findNode("#secondary").hidden=medium && !this.expanded;
     const status=this.findNode(".report"); status.classList.toggle("error",!!this.problem);
     setText(status,this.problem||(!d?(this.config.device_id?"Configured fireplace is unavailable.":"Choose a fireplace in the card editor when its device is available.") : !items.length?"Waiting for fireplace entities.":""));
   }
@@ -218,9 +261,12 @@ class HomeGlowCard extends HTMLElement {
 class HomeGlowEditor extends HTMLElement {
   constructor(){
     super();this.attachShadow({mode:"open"});
-    this.shadowRoot.innerHTML='<style>label{display:grid;gap:8px}select{font:inherit;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:10px}</style><label>Fireplace device<select></select></label>';
+    this.shadowRoot.innerHTML='<style>label{display:grid;gap:8px;margin-bottom:12px}select{font:inherit;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:10px}</style><label>Fireplace device<select></select></label><label>Card size<select class="size"></select></label>';
     this.input=this.shadowRoot.querySelector("select");
     this.input.onchange=()=>{const config={...this.config};if(this.input.value)config.device_id=this.input.value;else delete config.device_id;this.config=config;this.dispatchEvent(new CustomEvent("config-changed",{detail:{config},bubbles:true,composed:true}));};
+    this.sizeInput=this.shadowRoot.querySelector(".size");
+    syncOptions(this.sizeInput,sizes);
+    this.sizeInput.onchange=()=>{this.config={...this.config,size:this.sizeInput.value};this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this.config},bubbles:true,composed:true}));};
   }
   setConfig(config){this.config={...config};this.render();}
   set hass(hass){this._hass=hass;this.render();}
@@ -228,6 +274,7 @@ class HomeGlowEditor extends HTMLElement {
     const opts=candidates(this._hass).map(d=>[d.id,d.name_by_user||d.name]);
     if(this.config.device_id&&!opts.some(([id])=>id===this.config.device_id))opts.push([this.config.device_id,"Configured device (unavailable)"]);
     syncOptions(this.input,[["","Automatic"],...opts]);this.input.value=this.config.device_id||"";
+    this.sizeInput.value=this.config.size??"full";
   }
 }
 if(!customElements.get(TAG))customElements.define(TAG,HomeGlowEditor);
